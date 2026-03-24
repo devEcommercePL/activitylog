@@ -82,7 +82,7 @@ class ActivitylogResource extends Resource
 
     protected static function getResourceUrl(Activity $record): string
     {
-        $panelID = Filament::getCurrentPanel()->getId();
+        $panelID = Filament::getCurrentOrDefaultPanel()->getId();
 
         if ($record->subject_type && $record->subject_id) {
             try {
@@ -299,7 +299,7 @@ class ActivitylogResource extends Resource
 
                 return $indicators;
             })
-            ->form([
+            ->schema([
                 self::getDatePickerCompoment('created_from'),
                 self::getDatePickerCompoment('created_until'),
             ])
@@ -322,7 +322,7 @@ class ActivitylogResource extends Resource
             ->label(__('activitylog::tables.filters.event.label'))
             ->options(static::getModel()::distinct()
                 ->pluck('event', 'event')
-                ->mapWithKeys(fn ($value, $key) => [$key => __('activitylog::action.event.'.$value)])
+                ->mapWithKeys(fn ($value, $key) => [$key => __('activitylog::action.event.' . $value)])
             );
     }
 
@@ -343,7 +343,7 @@ class ActivitylogResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        $plugin = Filament::getCurrentPanel()?->getPlugin('rmsramos/activitylog');
+        $plugin = Filament::getCurrentOrDefaultPanel()?->getPlugin('rmsramos/activitylog');
 
         return $plugin?->getNavigationItem() ?? false;
     }
